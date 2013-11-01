@@ -8,7 +8,7 @@ Add ARIndexer to your Gemfile
     
     gem 'ar-indexer'
 
-Write a migration to add a reverse_indices table to the database
+Write a migration to add a reverse_indices table to the database (Rails migration generator coming soon)
 
     class CreateReverseIndices < ActiveRecord::Migration
       def change
