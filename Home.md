@@ -25,10 +25,10 @@ Write a migration to add a reverse_indices table to the database (Rails migratio
 
 Have an ActiveRecord model? Want to index some text for searching? Just add the `has_reverse_index` function to your model. Call the function with no parameters and ARIndexer will index all string and text fields. You can pass an optional array of field names (as symbols), and ARIndexer will index only these fields.
 
-    class Article < ActiveRecord::Base
-      has_reverse_index([:title, :content])
+    class Post < ActiveRecord::Base
+      has_reverse_index
     end
 
-    class Comment < ActiveRecord::Base
-      has_reverse_index
+    class Article < ActiveRecord::Base
+      has_reverse_index([:title, :content])
     end
