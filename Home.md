@@ -21,6 +21,8 @@ Write a migration to add a reverse_indices table to the database (Rails migratio
       end
     end
 
+Run `rake db:migrate`
+
 ##Usage##
 
 ###Indexing###
