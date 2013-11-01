@@ -4,8 +4,12 @@ ARIndexer provides basic indexing and text search for ActiveRecord models. You c
 
 ##Installation##
 
-1. Add ARIndexer to your Gemfile
+Add ARIndexer to your Gemfile
     
+    gem 'ar-indexer'
+
+Write a migration to add a reverse_indices table to the database
+
     class CreateReverseIndices < ActiveRecord::Migration
       def change
         create_table :reverse_indices do |t|
@@ -16,5 +20,3 @@ ARIndexer provides basic indexing and text search for ActiveRecord models. You c
         add_index :reverse_indices, [:model_name, :word], :unique => true
       end
     end
-
-2. Write a migration to add a reverse_indices table to the database
