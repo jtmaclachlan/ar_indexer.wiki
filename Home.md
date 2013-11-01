@@ -20,3 +20,11 @@ Write a migration to add a reverse_indices table to the database (Rails migratio
         add_index :reverse_indices, [:model_name, :word], :unique => true
       end
     end
+
+##Usage##
+
+Have an ActiveRecord model? Want to index some text for searching? Just add the `has_reverse_index` to your model and provide an array of string or text fields to index.
+
+    class Article < ActiveRecord::Base
+      has_reverse_index([:title, :content])
+    end
