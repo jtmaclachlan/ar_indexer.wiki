@@ -23,6 +23,8 @@ Write a migration to add a reverse_indices table to the database (Rails migratio
 
 ##Usage##
 
+###Indexing###
+
 Have an ActiveRecord model? Want to index some text for searching? Just add the `has_reverse_index` function to your model. Call the function with no parameters and ARIndexer will index all string and text fields. You can pass an optional array of field names (as symbols), and ARIndexer will index only these fields.
 
     class Post < ActiveRecord::Base
@@ -32,3 +34,24 @@ Have an ActiveRecord model? Want to index some text for searching? Just add the 
     class Article < ActiveRecord::Base
       has_reverse_index([:title, :content])
     end
+
+At this point, ARIndexer will build and maintain a reverse index for each record under these models.
+
+###Searching###
+
+ARIndexer also provides a simple search class for finding records by text search. To initialize an instance of this class, just pass it the ActiveRecord model it needs to search.
+
+    foo = IndexSearch.new(Article)
+
+You can also pass an options hash (which currently has a whole 1 option, `:no_results_message`)
+
+    foo = IndexSearch.new(Article, :no_results_message => "Hey man, there's nothing there.")
+
+And now you're ready to search against the index that's been built.
+
+    foo.run_search('some search string')
+
+`run_search` will return an array of ActiveRecord objects ordered by the number of matched terms within your search string. If no objects matched your search string, an emtpy array is returned. If no results are returned, you can request the `:no_results_message`
+
+    puts foo.no_results_message
+    #=> Your Article search returned no results.
