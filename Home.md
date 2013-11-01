@@ -55,5 +55,9 @@ And now you're ready to search against the index that's been built.
 
 `run_search` will return an array of ActiveRecord objects ordered by the number of matched terms within your search string. If no objects matched your search string, an emtpy array is returned. If no results are returned, you can request the `:no_results_message`
 
-    puts foo.no_results_message
-    #=> Hey man, there's nothing there.
+    results = foo.run_search('some search string')
+    unless results.empty?
+      # Do stuff with your results
+    else
+      puts foo.no_results_message    #=> Hey man, there's nothing there.
+    end
